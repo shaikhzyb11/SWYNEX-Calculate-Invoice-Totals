@@ -50,7 +50,12 @@ int main(void)
             }
         }
     }
-
+if (record_count == 0)
+{
+    printf("No item records found in CSV file!\n");
+    fclose(fp);
+    return 1;
+}
     printf("----------------------------------------------------------\n");
     printf("FINAL INVOICE TOTAL: %lld paise\n", invoice_total);
     printf("========================================\n");
