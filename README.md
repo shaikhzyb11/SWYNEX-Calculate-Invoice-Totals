@@ -17,11 +17,12 @@ It reads item details from a CSV file, calculates item-wise totals, and displays
 - `data/` – Contains the input CSV file.
 - `output/` – Contains the sample program output.
 - `tests/` – Contains validation results.
+- tests/` – Contains validation results and test evidence screenshots
 
 ### 4. Input File
 File: `data/practice-data.csv`
 
-The input file contains 24 sample item records.
+The input file contains 24 synthetic sample item records created for testing purposes.
 
 ### 5. Features
 - Reads item details from a CSV file.
