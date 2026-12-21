@@ -35,6 +35,7 @@ int main(void)
     {
         if (sscanf(line, "%29[^,],%49[^,],%d,%d,%d",
                    item_id, name, &quantity, &unit_price, &stock) == 5)
+        record_count++;
         {
             long long item_total = (long long)quantity * unit_price;
 
