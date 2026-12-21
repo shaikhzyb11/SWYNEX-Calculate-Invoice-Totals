@@ -1,0 +1,5 @@
+
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"24 records and correct total","24 records; total 38710 paise; 7 warnings",PASS,
+T02,Missing or empty input,"Error message for missing CSV file","Error: CSV file not found!",PASS,
+T03,Constraint violation,"Warning when quantity exceeds stock","7 stock warnings displayed",PASS,
