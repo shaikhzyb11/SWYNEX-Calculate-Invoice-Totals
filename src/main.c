@@ -12,6 +12,7 @@ int main(void)
     int quantity, unit_price, stock;
     long long invoice_total = 0;
     int record_count = 0;
+
     fp = fopen("data/practice-data.csv", "r");
 
     if (fp == NULL)
@@ -20,7 +21,13 @@ int main(void)
         return 1;
     }
 
-    fgets(line, sizeof(line), fp);
+    // Skip CSV header
+    if (fgets(line, sizeof(line), fp) == NULL)
+    {
+        printf("Error: CSV file is empty!\n");
+        fclose(fp);
+        return 1;
+    }
 
     printf("========================================\n");
     printf("       SWYNEX INVOICE BILLING SYSTEM\n");
@@ -35,8 +42,9 @@ int main(void)
     {
         if (sscanf(line, "%29[^,],%49[^,],%d,%d,%d",
                    item_id, name, &quantity, &unit_price, &stock) == 5)
-        record_count++;
         {
+            record_count++;
+
             long long item_total = (long long)quantity * unit_price;
 
             printf("%-12s %-12s %8d %12d %12lld\n",
@@ -50,13 +58,16 @@ int main(void)
             }
         }
     }
-if (record_count == 0)
-{
-    printf("No item records found in CSV file!\n");
-    fclose(fp);
-    return 1;
-}
+
+    if (record_count == 0)
+    {
+        printf("No item records found in CSV file!\n");
+        fclose(fp);
+        return 1;
+    }
+
     printf("----------------------------------------------------------\n");
+    printf("Total Records: %d\n", record_count);
     printf("FINAL INVOICE TOTAL: %lld paise\n", invoice_total);
     printf("========================================\n");
 
