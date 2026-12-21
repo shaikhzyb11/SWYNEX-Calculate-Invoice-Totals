@@ -11,7 +11,7 @@ int main(void)
 
     int quantity, unit_price, stock;
     long long invoice_total = 0;
-
+    int record_count = 0;
     fp = fopen("data/practice-data.csv", "r");
 
     if (fp == NULL)
