@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -21,7 +20,6 @@ int main(void)
         return 1;
     }
 
-    // Skip CSV header
     if (fgets(line, sizeof(line), fp) == NULL)
     {
         printf("Error: CSV file is empty!\n");
@@ -75,3 +73,4 @@ int main(void)
 
     return 0;
 }
+
